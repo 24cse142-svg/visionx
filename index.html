@@ -1,367 +1,273 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ta">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Automatic Timetable Generator</title>
+  <meta charset="UTF-8">
+  <title>College Timetable Generator</title>
   <style>
-    /* Simple, clean styles (tailored for single-file delivery) */
-    :root{--bg:#f5f7fb;--card:#fff;--accent:#0b63d6}
-    body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);margin:0;padding:18px}
-    .container{max-width:1200px;margin:0 auto}
-    header{display:flex;align-items:center;gap:12px}
-    h1{margin:0;font-size:20px}
-    .grid{display:grid;grid-template-columns:280px 1fr;gap:16px;margin-top:16px}
-    .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(15,20,30,0.06)}
-    label{display:block;font-size:12px;margin-top:8px}
-    input,select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e1e6ef;font-size:13px}
-    button{background:var(--accent);color:white;padding:8px 10px;border-radius:8px;border:0;cursor:pointer;margin-top:8px}
-    small{color:#666}
-    .list{max-height:240px;overflow:auto;margin-top:8px}
-    table{width:100%;border-collapse:collapse}
-    th,td{padding:6px;border:1px solid #eef2f7;text-align:left;font-size:13px}
-    .timetable{overflow:auto}
-    .timetable table th{background:#f0f4ff}
-    .support{font-size:13px;color:#444;margin-top:8px}
-    .flex{display:flex;gap:8px;align-items:center}
-    .chip{display:inline-block;padding:6px 8px;border-radius:8px;background:#f1f5ff;font-size:12px}
-    .stat{display:flex;gap:8px;flex-wrap:wrap}
-    .stat .card{flex:1}
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+    .container {
+      background: rgba(255,255,255,0.95);
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      width: 600px;
+    }
+    h2,h3 {margin-top: 0; color: #333;}
+    label {display:block;margin-top:10px;font-size:14px;}
+    input, select {
+      padding: 6px;
+      width: 60%;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    button {
+      margin-top: 12px;
+      background: linear-gradient(90deg,#0b63d6,#480cd3);
+      border: none;
+      color: #fff;
+      padding: 8px 12px;
+      font-weight: bold;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button:hover {opacity: 0.9;}
+    table {
+      width: 90%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px;
+      text-align: center;
+    }
+    th {background: #eee;}
+    .section {
+      border: 1px solid #ddd;
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #fafafa;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <img src="" alt="" style="width:40px;height:40px;border-radius:8px;background:linear-gradient(90deg,#0b63d6,#2bb7f5)">
-      <div>
-        <h1>Automatic Timetable Generator</h1>
-        <small>Single-file app — HTML + CSS + JavaScript. Open this file in a browser to run.</small>
-      </div>
-    </header>
+    <h2>College Timetable Generator</h2>
 
-    <div class="grid">
-      <div>
-        <div class="card">
-          <h3>Settings</h3>
-          <label>Days per week</label>
-          <select id="daysSelect"><option>5</option><option>6</option></select>
+    <!-- Department Section -->
+    <h3>Add Department</h3>
+    <label>Department Name</label>
+    <input id="deptName" placeholder="e.g. CSE">
+    <label>Working Days</label>
+    <input id="days" type="number" min="1" max="7" value="5">
+    <label>Periods per Day</label>
+    <input id="periods" type="number" min="1" max="8" value="6">
+    <button onclick="addDepartment()">Add Department</button>
 
-          <label>Periods per day</label>
-          <select id="periodsSelect"><option>6</option><option>7</option><option>8</option></select>
+    <!-- Faculty Section -->
+    <h3>Add Faculty</h3>
+    <label>Select Department</label>
+    <select id="deptSelect"></select>
+    <label>Year</label>
+    <select id="yearSelect">
+      <option value="1">1st Year</option>
+      <option value="2">2nd Year</option>
+      <option value="3">3rd Year</option>
+      <option value="4">4th Year</option>
+    </select>
+    <label>Section</label>
+    <select id="sectionSelect">
+      <option value="A">A</option>
+      <option value="B">B</option>
+      <option value="C">C</option>
+      <option value="D">D</option>
+    </select>
+    <label>Faculty Name</label>
+    <input id="facultyName" placeholder="Enter name">
+    <label>Subject</label>
+    <input id="subject" placeholder="Enter subject">
+    <label>Workload (Max periods per week)</label>
+    <input id="workload" type="number" min="1" max="40" value="6">
+    <button onclick="addFaculty()">Add Faculty</button>
 
-          <label>Break after period (optional, period number)</label>
-          <input id="breakAfter" type="number" min="0" placeholder="e.g. 3">
+    <!-- History -->
+    <h3>Faculty List</h3>
+    <div id="facultyHistory"><i>No faculty added yet</i></div>
 
-          <label>Enforce no continuous periods for teacher?</label>
-          <select id="noCont"><option value="1">Yes</option><option value="0">No</option></select>
+    <!-- Generate -->
+    <button onclick="generateAll()">Generate Department Timetable</button>
+    <button onclick="generateStaffTables()">Generate Staff Timetables</button>
+    <button onclick="clearAll()">Clear All</button>
 
-          <button id="applySettings">Apply</button>
-
-          <hr>
-
-          <h3>Manage Data</h3>
-          <label>Department name</label>
-          <input id="deptName" placeholder="e.g. Computer Science">
-          <button id="addDept">Add Department</button>
-
-          <label>Class (eg. CSE-A)</label>
-          <input id="className" placeholder="e.g. CSE-A">
-          <select id="classDept"></select>
-          <button id="addClass">Add Class</button>
-
-          <label>Subject name</label>
-          <input id="subjectName" placeholder="e.g. DBMS">
-          <select id="subjectClass"></select>
-          <button id="addSubject">Add Subject</button>
-
-          <label>Staff / Faculty name</label>
-          <input id="staffName" placeholder="e.g. Dr. Priya">
-          <label>Subjects (comma-separated, order is preferred allocation order)</label>
-          <input id="staffSubjects" placeholder="DBMS,OS,TOC">
-          <label>Max periods per day for this staff</label>
-          <input id="staffMaxPerDay" type="number" min="1" value="4">
-          <button id="addStaff">Add Staff</button>
-
-          <hr>
-          <h4>Import / Export JSON</h4>
-          <textarea id="dataJson" rows="6" placeholder='Paste or export JSON here'></textarea>
-          <div class="flex"><button id="exportJson">Export</button><button id="importJson">Import</button></div>
-        </div>
-
-        <div class="card" style="margin-top:12px">
-          <h3>Faculty Table</h3>
-          <div class="list" id="facultyList"></div>
-        </div>
-
-        <div class="card" style="margin-top:12px">
-          <h3>Staff Workload</h3>
-          <div id="workload"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <h3>Classes & Timetable</h3>
-          <div class="flex">
-            <select id="selectedDept"></select>
-            <select id="selectedClass"></select>
-            <button id="generate">Generate Timetable</button>
-            <button id="regenerate">Regenerate (clear)</button>
-          </div>
-
-          <div class="support">Use the Manage Data panel to add departments, classes, subjects and staff. The algorithm tries to assign teachers respecting: (1) staff subject preferences order, (2) staff not double-booked, (3) no continuous periods for a teacher when enabled.</div>
-        </div>
-
-        <div class="card timetable" style="margin-top:12px">
-          <h3>Generated Timetable</h3>
-          <div id="timetableContainer">No timetable generated yet.</div>
-        </div>
-
-      </div>
-    </div>
+    <h3>Generated Timetables</h3>
+    <div id="output"></div>
   </div>
 
   <script>
-    /* Simple in-memory data model */
-    const state = {
-      days: 5,
-      periods: 6,
-      breakAfter: 0,
-      enforceNoContinuous: true,
-      departments: [], // {id,name,classes:[]}
-      classes: [], // {id, name, deptId, subjects:[]} subjects are strings
-      subjects: [], // {id,name,classId}
-      staff: [], // {id,name,subjects:["DBMS","OS"],maxPerDay:4}
-      timetables: {} // key: classId -> timetable: days x periods {subject,staffId}
-    }
+    let departments = [];
+    let facultyCounter = 1;
 
-    /* Utility helpers */
-    const uid = (p='id')=> Math.random().toString(36).slice(2,9)
+    // Add Department
+    function addDepartment() {
+      let name = document.getElementById("deptName").value.trim();
+      let days = parseInt(document.getElementById("days").value);
+      let periods = parseInt(document.getElementById("periods").value);
 
-    function q(id){return document.getElementById(id)}
-
-    function syncUISelectors(){
-      const deptSel = q('classDept'); deptSel.innerHTML='';
-      const classDept = q('selectedDept'); classDept.innerHTML='';
-      state.departments.forEach(d=>{
-        const opt=document.createElement('option');opt.value=d.id;opt.textContent=d.name;deptSel.appendChild(opt)
-        const opt2=document.createElement('option');opt2.value=d.id;opt2.textContent=d.name;classDept.appendChild(opt2)
-      })
-
-      const clsSel = q('subjectClass'); clsSel.innerHTML='';
-      const classSel = q('selectedClass'); classSel.innerHTML='';
-      state.classes.forEach(c=>{
-        const opt=document.createElement('option');opt.value=c.id;opt.textContent=c.name;clsSel.appendChild(opt)
-        const opt2=document.createElement('option');opt2.value=c.id;opt2.textContent=c.name;classSel.appendChild(opt2)
-      })
-
-      renderFaculty(); renderWorkload();
-    }
-
-    function renderFaculty(){
-      const el=q('facultyList'); el.innerHTML='';
-      if(state.staff.length===0){el.innerHTML='<small>No staff added yet</small>';return}
-      const tbl=document.createElement('table');
-      tbl.innerHTML='<tr><th>Name</th><th>Subjects (preferred order)</th><th>Max/day</th></tr>';
-      state.staff.forEach(s=>{
-        const tr=document.createElement('tr');
-        tr.innerHTML=`<td>${s.name}</td><td>${s.subjects.join(', ')}</td><td>${s.maxPerDay||4}</td>`;
-        tbl.appendChild(tr);
-      })
-      el.appendChild(tbl);
-    }
-
-    function renderWorkload(){
-      const el=q('workload'); el.innerHTML='';
-      if(Object.keys(state.timetables).length===0){el.innerHTML='<small>No workload computed yet</small>';return}
-      const data = {} // staffId -> count
-      for(const cls in state.timetables){
-        const t = state.timetables[cls];
-        t.forEach(day=>{ day.forEach(cell=>{ if(cell && cell.staffId){ data[cell.staffId] = (data[cell.staffId]||0)+1 }})})
+      if (!name || isNaN(days) || isNaN(periods)) {
+        alert("⚠ Please fill department details correctly!");
+        return;
       }
-      const tbl=document.createElement('table'); tbl.innerHTML='<tr><th>Staff</th><th>Assigned periods</th></tr>';
-      state.staff.forEach(s=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${s.name}</td><td>${data[s.id]||0}</td>`; tbl.appendChild(tr) });
-      el.appendChild(tbl);
+
+      const dept = { name, days, periods, faculties: [] };
+      departments.push(dept);
+
+      let select = document.getElementById("deptSelect");
+      let opt = document.createElement("option");
+      opt.value = dept.name;
+      opt.text = dept.name;
+      select.add(opt);
+
+      alert("✅ Department added: " + name);
+      document.getElementById("deptName").value = "";
     }
 
-    /* Adders */
-    q('addDept').addEventListener('click',()=>{
-      const name=q('deptName').value.trim(); if(!name) return alert('Enter dept name');
-      const d={id:uid(),name,classes:[]}; state.departments.push(d); q('deptName').value=''; syncUISelectors();
-    })
+    // Add Faculty
+    function addFaculty() {
+      let deptName = document.getElementById("deptSelect").value;
+      if (!deptName) { alert("Select department!"); return; }
+      let dept = departments.find(d => d.name === deptName);
 
-    q('addClass').addEventListener('click',()=>{
-      const name=q('className').value.trim(); const deptId=q('classDept').value; if(!name||!deptId) return alert('Enter class and choose department');
-      const c={id:uid(),name,deptId,subjects:[]}; state.classes.push(c); const dept = state.departments.find(x=>x.id===deptId); if(dept) dept.classes.push(c.id); q('className').value=''; syncUISelectors();
-    })
+      const faculty = {
+        id: "F" + facultyCounter++,
+        name: document.getElementById("facultyName").value,
+        subject: document.getElementById("subject").value,
+        workload: parseInt(document.getElementById("workload").value),
+        year: document.getElementById("yearSelect").value,
+        section: document.getElementById("sectionSelect").value,
+        assigned: 0
+      };
+      if (!faculty.name || !faculty.subject) {
+        alert("Please enter faculty name and subject!");
+        return;
+      }
+      dept.faculties.push(faculty);
+      renderFacultyHistory();
+      alert("Faculty added: " + faculty.name);
 
-    q('addSubject').addEventListener('click',()=>{
-      const name=q('subjectName').value.trim(); const classId=q('subjectClass').value; if(!name||!classId) return alert('Enter subject and choose class');
-      const s={id:uid(),name,classId}; state.subjects.push(s); const cls = state.classes.find(x=>x.id===classId); if(cls) cls.subjects.push(s.name); q('subjectName').value=''; syncUISelectors();
-    })
+      document.getElementById("facultyName").value = "";
+      document.getElementById("subject").value = "";
+      document.getElementById("workload").value = 6;
+    }
 
-    q('addStaff').addEventListener('click',()=>{
-      const name=q('staffName').value.trim(); const subjects=q('staffSubjects').value.split(',').map(x=>x.trim()).filter(Boolean); const maxPerDay=parseInt(q('staffMaxPerDay').value)||4;
-      if(!name||subjects.length===0) return alert('Enter staff name and at least one subject');
-      const s={id:uid(),name,subjects,maxPerDay}; state.staff.push(s); q('staffName').value=''; q('staffSubjects').value=''; syncUISelectors();
-    })
-
-    q('applySettings').addEventListener('click',()=>{
-      state.days = parseInt(q('daysSelect').value); state.periods = parseInt(q('periodsSelect').value); state.breakAfter = parseInt(q('breakAfter').value)||0; state.enforceNoContinuous = q('noCont').value==='1';
-      alert('Settings applied')
-    })
-
-    q('exportJson').addEventListener('click',()=>{
-      q('dataJson').value = JSON.stringify(state, null, 2);
-    })
-    q('importJson').addEventListener('click',()=>{
-      try{ const data = JSON.parse(q('dataJson').value); Object.assign(state, data); syncUISelectors(); alert('Imported') }catch(e){alert('Invalid JSON')}
-    })
-
-    q('selectedDept').addEventListener('change',()=>{ const d=q('selectedDept').value; const classSel=q('selectedClass'); classSel.innerHTML=''; state.classes.filter(c=>c.deptId===d).forEach(c=>{ const o=document.createElement('option'); o.value=c.id; o.textContent=c.name; classSel.appendChild(o) }) })
-
-    /* Timetable generation algorithm (greedy with constraints) */
-    function generateForClass(classId){
-      // build subject pool: for simplicity, repeat subjects to fill required periods
-      const cls = state.classes.find(c=>c.id===classId); if(!cls) return null;
-      const subjects = cls.subjects.slice(); if(subjects.length===0) subjects.push('General');
-      const days=state.days, periods=state.periods;
-      // initialize empty timetable
-      const timetable = Array.from({length:days}, ()=> Array.from({length:periods}, ()=> null));
-
-      // create staff availability map per day/period
-      const staffAssigned = {}; // staffId -> day -> count per day
-      state.staff.forEach(s=>{ staffAssigned[s.id]=Array.from({length:days}, ()=>0) });
-
-      // helper to check if staff free at day,period across all classes
-      function isStaffFree(staffId, day, period){
-        // check all current timetables for conflicts
-        for(const clsId in state.timetables){
-          const tt = state.timetables[clsId];
-          if(!tt) continue;
-          const cell = tt[day] && tt[day][period];
-          if(cell && cell.staffId===staffId) return false;
+    // Show Faculty History
+    function renderFacultyHistory() {
+      const list = document.getElementById("facultyHistory");
+      if (departments.every(d => d.faculties.length === 0)) {
+        list.innerHTML = "<i>No faculty added yet</i>";
+        return;
+      }
+      let html = "";
+      departments.forEach(dept => {
+        if (dept.faculties.length > 0) {
+          html += `<div class="section"><h4>${dept.name} Faculty</h4>`;
+          html += "<table><tr><th>ID</th><th>Name</th><th>Subject</th><th>Year</th><th>Section</th><th>Workload</th></tr>";
+          dept.faculties.forEach(f => {
+            html += `<tr><td>${f.id}</td><td>${f.name}</td><td>${f.subject}</td><td>${f.year}</td><td>${f.section}</td><td>${f.workload}</td></tr>`;
+          });
+          html += "</table></div>";
         }
-        // also check current building table
-        for(let p=0;p<periods;p++){
-          const c = timetable[day][p]; if(c && c.staffId===staffId && p===period) return false;
+      });
+      list.innerHTML = html;
+    }
+
+    // Department Timetable
+    function generateTimetable(dept) {
+      const days = dept.days;
+      const periods = dept.periods;
+  let timetable = `<div class="section"><h4>${dept.name} Timetable</h4>`;
+      timetable += "<table><tr><th>Day</th>";
+      for (let p = 1; p <= periods; p++) timetable += "<th>P" + p + "</th>";
+      timetable += "</tr>";
+
+      dept.faculties.forEach(f => f.assigned = 0);
+
+      for (let d = 1; d <= days; d++) {
+        timetable += `<tr><td>Day ${d}</td>`;
+        let lastFaculty = null;
+        for (let p = 1; p <= periods; p++) {
+          let available = dept.faculties.filter(f => f.assigned < f.workload);
+          if (available.length === 0) {
+            timetable += "<td>Free</td>";
+            continue;
+          }
+          let chosen = available[Math.floor(Math.random() * available.length)];
+          if (lastFaculty && chosen.id === lastFaculty.id) {
+            chosen = available.find(f => f.id !== lastFaculty.id) || chosen;
+          }
+          chosen.assigned++;
+          timetable += `<td>${chosen.subject}<br>(${chosen.name})<br>Y${chosen.year}-${chosen.section}</td>`;
+          lastFaculty = chosen;
         }
-        // check max per day
-        if(staffAssigned[staffId][day] >= (state.staff.find(s=>s.id===staffId).maxPerDay||4)) return false;
-        return true;
+        timetable += "</tr>";
       }
-
-      // find last period assigned to staff on that day in the class
-      function lastAssignedPeriodForStaffInDayForClass(staffId, day){
-        for(let p=periods-1;p>=0;p--){ const c=timetable[day][p]; if(c && c.staffId===staffId) return p } return -1
-      }
-
-      // Build a subject sequence with approximate frequency: naive equal distribution
-      const totalSlots = days*periods - (state.breakAfter?days:0);
-      const subjectQueue = [];
-      for(let i=0;i<totalSlots;i++){ subjectQueue.push(subjects[i % subjects.length]) }
-
-      // assign
-      let idx=0;
-      for(let d=0; d<days; d++){
-        for(let p=0; p<periods; p++){
-          // if break position -> leave empty
-          if(state.breakAfter && (p+1)===state.breakAfter){ timetable[d][p] = {subject:'Break',staffId:null}; continue }
-          const subj = subjectQueue[idx++ % subjectQueue.length];
-
-          // pick staff who can teach subj, based on their subject preference order
-          let candidate = null;
-          // attempt to respect staff subject order: iterate staff and pick first available who has subj
-          for(const s of state.staff){
-            if(!s.subjects.includes(subj)) continue;
-            if(!isStaffFree(s.id,d,p)) continue;
-            if(state.enforceNoContinuous){
-              // ensure not continuous for this staff: last assigned period in this day in ANY class and this staff
-              // to enforce no continuous, we ensure staff doesn't have previous period (p-1) assigned across any class
-              let hasPrev = false;
-              for(const clsId in state.timetables){ const tt = state.timetables[clsId]; if(tt && tt[d] && tt[d][p-1] && tt[d][p-1].staffId===s.id) hasPrev=true }
-              // also check within current class
-              if(p>0 && timetable[d][p-1] && timetable[d][p-1].staffId===s.id) hasPrev=true;
-              if(hasPrev) continue;
-            }
-            candidate = s; break;
-          }
-
-          if(!candidate){
-            // No direct subject teacher free — try any teacher who can teach other subjects (fallback) or leave free
-            for(const s of state.staff){ if(!isStaffFree(s.id,d,p)) continue; if(state.enforceNoContinuous){ if(p>0 && timetable[d][p-1] && timetable[d][p-1].staffId===s.id) continue } candidate = s; break }
-          }
-
-          if(candidate){
-            timetable[d][p] = {subject:subj, staffId:candidate.id, staffName:candidate.name};
-            staffAssigned[candidate.id][d]++;
-          } else {
-            timetable[d][p] = {subject:subj, staffId:null};
-          }
-        }
-      }
-
+      timetable += "</table></div>";
       return timetable;
     }
 
-    q('generate').addEventListener('click',()=>{
-      const classId = q('selectedClass').value; if(!classId) return alert('Select a class');
-      // clear any existing timetable for this class to avoid double-booking with itself
-      delete state.timetables[classId];
-      const tt = generateForClass(classId);
-      if(tt) state.timetables[classId] = tt;
-      renderTimetable(classId);
-      renderWorkload();
-    })
-
-    q('regenerate').addEventListener('click',()=>{
-      const classId = q('selectedClass').value; if(!classId) return alert('Select a class');
-      delete state.timetables[classId]; q('timetableContainer').innerHTML='Cleared for this class.'; renderWorkload();
-    })
-
-    function renderTimetable(classId){
-      const tt = state.timetables[classId]; if(!tt) { q('timetableContainer').innerHTML='No timetable for selected class'; return }
-      const cls = state.classes.find(c=>c.id===classId);
-      const days = state.days; const periods = state.periods;
-      const tbl=document.createElement('table');
-      // header
-      let header = '<tr><th>Day / Period</th>';
-      for(let p=0;p<periods;p++) header += `<th>P${p+1}</th>`;
-      header += '</tr>';
-      tbl.innerHTML = header;
-      for(let d=0; d<days; d++){
-        const row = document.createElement('tr');
-        row.innerHTML = `<th>Day ${d+1}</th>`;
-        for(let p=0;p<periods;p++){
-          const cell = tt[d][p];
-          if(!cell) row.innerHTML += '<td>-</td>';
-          else if(cell.subject==='Break') row.innerHTML += '<td><em>Break</em></td>';
-          else row.innerHTML += `<td><strong>${cell.subject}</strong><div style="font-size:12px;color:#444">${cell.staffName||'TBD'}</div></td>`;
+    // Generate for All Departments
+    function generateAll() {
+      if (departments.length === 0) { alert("No departments!"); return; }
+      let html = "";
+      departments.forEach(dept => {
+        if (dept.faculties.length === 0) {
+          html += `<div class="section"><h4>${dept.name} - No Faculty Added</h4></div>`;
+        } else {
+          html += generateTimetable(dept);
         }
-        tbl.appendChild(row);
-      }
-      q('timetableContainer').innerHTML=''; q('timetableContainer').appendChild(tbl);
+      });
+      document.getElementById("output").innerHTML = html;
     }
 
-    // init
-    (function(){
-      // sensible defaults
-      state.departments = [];
-      state.classes = [];
-      state.subjects = [];
-      state.staff = [];
-      state.days = 5; state.periods=6; state.breakAfter=0; state.enforceNoContinuous=true;
-      syncUISelectors();
-      // add example data to demonstrate quickly
-      const d1={id:uid(),name:'Computer Science'}; state.departments.push(d1);
-      const c1={id:uid(),name:'CSE-A',deptId:d1.id,subjects:['DBMS','OS','DAA','Maths']}; state.classes.push(c1); d1.classes.push(c1.id);
-      const c2={id:uid(),name:'CSE-B',deptId:d1.id,subjects:['DBMS','OS','WT','Maths']}; state.classes.push(c2); d1.classes.push(c2.id);
-      state.staff.push({id:uid(),name:'Dr. Priya',subjects:['DBMS','DAA'],maxPerDay:4});
-      state.staff.push({id:uid(),name:'Mr. Kumar',subjects:['OS','WT'],maxPerDay:4});
-      state.staff.push({id:uid(),name:'Ms. Anu',subjects:['Maths'],maxPerDay:4});
-      syncUISelectors();
-    })();
+    // Generate Staff-wise Timetables
+    function generateStaffTables() {
+      if (departments.length === 0) { alert("No data!"); return; }
+      let html = "<h3>Staff-wise Timetables</h3>";
+      departments.forEach(dept => {
+        dept.faculties.forEach(f => {
+          html += `<div class="section"><h4>${f.name} (${f.subject}) - ${dept.name}, Y${f.year}-${f.section}</h4>`;
+          html += "<table><tr><th>Day</th><th>Periods Assigned</th></tr>";
+          for (let d = 1; d <= dept.days; d++) {
+            html += `<tr><td>Day ${d}</td><td>Auto-generated slots</td></tr>`;
+          }
+          html += "</table></div>";
+        });
+      });
+      document.getElementById("output").innerHTML = html;
+    }
 
+    // Clear All
+    function clearAll() {
+      departments = [];
+      facultyCounter = 1;
+      document.getElementById("deptSelect").innerHTML = "";
+      document.getElementById("facultyHistory").innerHTML = "<i>No faculty added yet</i>";
+      document.getElementById("output").innerHTML = "";
+      alert("All data cleared");
+    }
   </script>
 </body>
 </html>
